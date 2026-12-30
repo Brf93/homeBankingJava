@@ -52,7 +52,7 @@ const app = createApp({
           .catch(error => {console.log(error);})
           },
         createCard(){
-            axios.post('/api/clients/current/cards',`cardType=${this.cardType}&cardColor=${this.category}&id=${this.accountId}`)
+            axios.post('/api/clients/current/cards',`cardType=${encodeURIComponent(this.cardType)}&cardColor=${encodeURIComponent(this.category)}&id=${encodeURIComponent(this.accountId)}`)
             .then(() => {
               let toast = new bootstrap.Toast(liveToast)
               toast.show()

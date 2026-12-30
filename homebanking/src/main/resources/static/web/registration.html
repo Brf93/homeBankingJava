@@ -140,7 +140,7 @@
                             </div>
                         </div>
                         <div class="d-flex align-items-center pe-2">
-                            <img class="clientIcon" :src="'./img/avatar/' + avatarName + '.png'" alt="">
+                            <img class="clientIcon" v-if="avatarName" :src="'./img/avatar/' + avatarName + '.png'" alt="">
                         </div>
                     </div>
                     <span>Only one click left</span>

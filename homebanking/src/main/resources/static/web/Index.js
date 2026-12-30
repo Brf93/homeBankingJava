@@ -30,10 +30,10 @@ const app = createApp({
             this.validated = 1
             if (this.userInfo.includes("@admin.com"))
             {
-              axios.post('/api/login',`email=${this.userInfo}&password=${this.password}`)
+              axios.post('/api/login',`email=${encodeURIComponent(this.userInfo)}&password=${encodeURIComponent(this.password)}`)
               .then((response) => 
               {console.log(response)
-              setTimeout(()=>{ window.location = ("/h2-console");}, 1000);})
+              setTimeout(()=>{ window.location = ("/web/admin.html");}, 1000);})
               .catch(function (error) {
                 if (error.response) {
                   setTimeout(() => {
@@ -50,7 +50,7 @@ const app = createApp({
                 console.log("Hola");
               }); 
             }else{
-              axios.post('/api/login',`email=${this.userInfo}&password=${this.password}`)
+              axios.post('/api/login',`email=${encodeURIComponent(this.userInfo)}&password=${encodeURIComponent(this.password)}`)
               .then((response) => {
                 console.log(response)
                 setTimeout(()=>{ window.location = ("/web/accounts.html");}, 2000);

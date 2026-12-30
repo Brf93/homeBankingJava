@@ -43,6 +43,7 @@ const app = createApp({
           console.log(this.clients.account);
           let allcards = (this.clients.account.map(e => e.card));;
           this.clientAccounts = allcards.reduce((a, b) => a.concat(b), []);
+          this.card = this.clientAccounts;
           // this.card = this.account.map(account => account.card)
           // //typeof (this.fecha.toISOString().slice(0, 10))
           // this.cardDate = this.card.map(card => card.thruDate)
@@ -58,7 +59,7 @@ const app = createApp({
     },
     deleteCard() {
      // console.log(this.cardNumberSelect.id)
-      axios.post(`/api/clients/current/cards/delete`, `cardId=${this.cardNumberSelect.id}`)
+      axios.post(`/api/clients/current/cards/delete`, `cardId=${encodeURIComponent(this.cardNumberSelect.id)}`)
       .then(() => {
         let toast = new bootstrap.Toast(liveToast)
         toast.show()

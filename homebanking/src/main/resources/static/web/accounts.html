@@ -103,7 +103,7 @@
                     </div>
                     <div class="d-flex align-items-center justify-content-between gap-2 p-3"> <!--Client info-->
                         <div>
-                            <img class="clientIcon animate__animated animate__bounce "
+                            <img class="clientIcon animate__animated animate__bounce " v-if="clients.avatar"
                                 :src="'./img/avatar/'+clients.avatar+ '.png'" alt="">
                             <span class="clientName ps-2 fw-semibold">{{clients.firstName}}
                                 {{clients.lastName}}</span>

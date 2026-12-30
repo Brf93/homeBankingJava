@@ -26,7 +26,7 @@ const app = createApp({
       },
       methods: {
         getClients(){
-          axios.get('api/api/clients')
+          axios.get('/api/clients')
           .then((result) => {
               this.results = result.data;
               this.clients = [...this.results.map(client => client)]
@@ -35,7 +35,7 @@ const app = createApp({
               console.log(this.enabled)
           })
           .catch(error => {console.log(error);})
-          axios.get('api/api/accounts')
+          axios.get('/api/accounts')
           .then((result) => {
             this.accounts = result.data;
             console.log(this.accounts)
@@ -53,7 +53,7 @@ const app = createApp({
                 email : email,
                 accounts : []
               }
-            axios.post('api/rest/clients', (aux))
+            axios.post('/rest/clients', (aux))
             .then(() => location.reload())
             .catch(error => {console.log(error)})
             }else{
@@ -105,7 +105,7 @@ const app = createApp({
         },
         saveName(editInfo){
           if(editInfo != ''){
-            axios.patch(`/api/clients/${this.validationParam.id}`, {
+            axios.patch(`/rest/clients/${this.validationParam.id}`, {
               firstName: editInfo.firstName
             })
             .then(() => location.reload())
@@ -116,7 +116,7 @@ const app = createApp({
         },
         saveLastName(editInfo){
           if(editInfo != ''){
-            axios.patch(`api/rest/clients/${this.validationParam.id}`, {
+            axios.patch(`/rest/clients/${this.validationParam.id}`, {
               lastName: editInfo
             })
             .then(() => location.reload())
@@ -138,7 +138,7 @@ const app = createApp({
         },
         saveAllChanges(newFirstName,newLastName,newEmail){
           if(newFirstName != '' && newLastName != '' && newEmail != '' && newEmail.includes('@')){
-            axios.put(`/api/rest/clients/${this.validationParam.id}`, {
+            axios.put(`/rest/clients/${this.validationParam.id}`, {
               firstName: newFirstName,
               lastName : newLastName,
               email : newEmail
@@ -149,7 +149,7 @@ const app = createApp({
             alert("You must complete all the input fields properly")
             this.newEmail = ''
           }
-          console.log(editInfo + " " +`api/rest/clients/${this.validationParam.id}`)
+          console.log(`/rest/clients/${this.validationParam.id}`)
         }
   }
 })

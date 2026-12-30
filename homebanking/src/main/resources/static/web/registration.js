@@ -31,7 +31,7 @@ const app = createApp({
                 toast.show()
                 console.log()
             }else{
-                    axios.post('/api/clients',`firstName=${this.firstName}&lastName=${this.lastName}&email=${this.email}&genderType=${this.gender}&enabled=${this.bool}&password=${this.passwordRegistration}&avatar=${this.avatarName}`)
+                    axios.post('/api/clients',`firstName=${encodeURIComponent(this.firstName)}&lastName=${encodeURIComponent(this.lastName)}&email=${encodeURIComponent(this.email)}&genderType=${encodeURIComponent(this.gender)}&enabled=${encodeURIComponent(this.bool)}&password=${encodeURIComponent(this.passwordRegistration)}&avatar=${encodeURIComponent(this.avatarName)}`)
                     .then(() => {
                         let toast = new bootstrap.Toast(toastRegistration)
                         toast.show()

@@ -41,7 +41,7 @@ const app = createApp({
             .catch(error => {console.log(error);})
             },
             logOut(){
-              axios.post('/api/logout').then(response => setTimeout(()=>{ window.location = ("web/Index.html");}, 200))
+              axios.post('/api/logout').then(response => setTimeout(()=>{ window.location = ("/web/Index.html");}, 200))
                 
             },
             menuUp(){
@@ -66,7 +66,7 @@ const app = createApp({
                 if(this.transaction == 'withdrawals'){
                   console.log(parseFloat(this.amountInput));
                   if(this.amountInput == ''){
-                    axios.post('/api/clients/current/transaction',`amount=${parseFloat(this.amountInput)}&originNumber=${this.originAccount}&destNumber=${this.destAccount}&descr=${this.descriptionTextArea}`)
+                    axios.post('/api/clients/current/transaction',`amount=${encodeURIComponent(parseFloat(this.amountInput))}&originNumber=${encodeURIComponent(this.originAccount)}&destNumber=${encodeURIComponent(this.destAccount)}&descr=${encodeURIComponent(this.descriptionTextArea)}`)
                     .then(() => { 
                       let toast = new bootstrap.Toast(transactionToast)
                       toast.show()
@@ -88,7 +88,7 @@ const app = createApp({
                       }
                     });
                   }else{
-                    axios.post('/api/clients/current/transaction',`amount=${this.amountInput}&originNumber=${this.originAccount}&destNumber=${this.destAccount}&descr=${this.descriptionTextArea}`)
+                    axios.post('/api/clients/current/transaction',`amount=${encodeURIComponent(this.amountInput)}&originNumber=${encodeURIComponent(this.originAccount)}&destNumber=${encodeURIComponent(this.destAccount)}&descr=${encodeURIComponent(this.descriptionTextArea)}`)
                     .then(() => { 
                         let toast = new bootstrap.Toast(transactionToast)
                         toast.show()
@@ -112,7 +112,7 @@ const app = createApp({
                   }
                 }else{
                   if(this.amountInput == ''){
-                    axios.post('/api/clients/current/transaction',`amount=${parseFloat(this.amountInput)}&originNumber=${this.originAccount}&destNumber=${this.accountDestInput}&descr=${this.descriptionTextArea}`)
+                    axios.post('/api/clients/current/transaction',`amount=${encodeURIComponent(parseFloat(this.amountInput))}&originNumber=${encodeURIComponent(this.originAccount)}&destNumber=${encodeURIComponent(this.accountDestInput)}&descr=${encodeURIComponent(this.descriptionTextArea)}`)
                   .then( () => { 
                     let toast = new bootstrap.Toast(transactionToast)
                     toast.show()
@@ -134,7 +134,7 @@ const app = createApp({
                       }
                     });}
                     else{
-                      axios.post('/api/clients/current/transaction',`amount=${this.amountInput}&originNumber=${this.originAccount}&destNumber=${this.accountDestInput}&descr=${this.descriptionTextArea}`)
+                      axios.post('/api/clients/current/transaction',`amount=${encodeURIComponent(this.amountInput)}&originNumber=${encodeURIComponent(this.originAccount)}&destNumber=${encodeURIComponent(this.accountDestInput)}&descr=${encodeURIComponent(this.descriptionTextArea)}`)
                     .then( () => { 
                       let toast = new bootstrap.Toast(transactionToast)
                       toast.show()

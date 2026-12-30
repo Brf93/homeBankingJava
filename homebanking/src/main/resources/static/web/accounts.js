@@ -135,7 +135,7 @@ const app = createApp({
             }
           },
           createAccount(){
-            axios.post('/api/clients/current/accounts', `accountType=${this.accountType}`)
+            axios.post('/api/clients/current/accounts', `accountType=${encodeURIComponent(this.accountType)}`)
             .then(() => {
               let toast = new bootstrap.Toast(liveToast)
               toast.show()
@@ -156,7 +156,7 @@ const app = createApp({
             });
           },
           deleteAccount(){
-            axios.post('/api/clients/current/accounts/delete', `accountId=${this.accountId.id}`)
+            axios.post('/api/clients/current/accounts/delete', `accountId=${encodeURIComponent(this.accountId.id)}`)
             .then(() => {
               let toastDeleting = new bootstrap.Toast(deleteToast)
               toastDeleting.show()
