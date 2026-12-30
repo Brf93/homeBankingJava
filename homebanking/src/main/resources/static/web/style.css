@@ -1011,3 +1011,37 @@ a {
         font-size: 12px !important;
     }
 }
+
+/* Correcciones de maquetado: numero de tarjeta en una sola linea y sin desborde en pantallas chicas */
+.cardWidth .fs-2 {
+    white-space: nowrap;
+    font-size: 1.7rem !important;
+}
+.backgroundAccounts img {
+    max-width: 100%;
+}
+@media screen and (max-width : 480px) {
+    /* La tarjeta se achica con scale pero conserva su ancho original en el layout: se la saca del flujo y se la centra */
+    section.shadow.bg-light > div {
+        width: 100%;
+    }
+    .cardContainerHeight {
+        width: 100%;
+        position: relative;
+    }
+    .cardContainerHeight > .cardWidth {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+        width: 400px !important;
+    }
+}
+@media screen and (max-width : 768px) {
+    .createCardsMain {
+        flex-wrap: wrap;
+    }
+    .createCardsMain > div:nth-child(2) {
+        width: calc(100% - 2rem) !important;
+    }
+}

@@ -31,12 +31,15 @@ const app = createApp({
                 toast.show()
                 console.log()
             }else{
-                    axios.post('/api/clients',`firstName=${encodeURIComponent(this.firstName)}&lastName=${encodeURIComponent(this.lastName)}&email=${encodeURIComponent(this.email)}&genderType=${encodeURIComponent(this.gender)}&enabled=${encodeURIComponent(this.bool)}&password=${encodeURIComponent(this.passwordRegistration)}&avatar=${encodeURIComponent(this.avatarName)}`)
+                    axios.post('/api/clients',`firstName=${encodeURIComponent(this.firstName)}&lastName=${encodeURIComponent(this.lastName)}&email=${encodeURIComponent(this.email.toLowerCase().trim())}&genderType=${encodeURIComponent(this.gender)}&enabled=${encodeURIComponent(this.bool)}&password=${encodeURIComponent(this.passwordRegistration)}&avatar=${encodeURIComponent(this.avatarName)}`)
                     .then(() => {
                         let toast = new bootstrap.Toast(toastRegistration)
                         toast.show()
-                        setTimeout(()=>{ 
-                        window.location = ("/web/Index.html");}, 2500)
+                        // Inicia sesion automaticamente con la cuenta recien creada
+                        const destino = this.email.toLowerCase().trim().includes("@admin.com") ? "/web/admin.html" : "/web/accounts.html"
+                        return axios.post('/api/login', `email=${encodeURIComponent(this.email.toLowerCase().trim())}&password=${encodeURIComponent(this.passwordRegistration)}`)
+                        .then(() => { setTimeout(()=>{ window.location = (destino);}, 2500) })
+                        .catch(() => { setTimeout(()=>{ window.location = ("/web/Index.html");}, 2500) })
                     })
                     .catch(function (error) {
                             if (error.response) {
