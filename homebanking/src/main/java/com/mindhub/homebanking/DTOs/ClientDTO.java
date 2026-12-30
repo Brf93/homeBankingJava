@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 
 public class ClientDTO {
     private long id;
-    private String firstName, lastName, email, password;
+    private String firstName, lastName, email;
     private GenderType gender;
     private Boolean enabled;
     private String avatar;
@@ -24,7 +24,6 @@ public class ClientDTO {
             this.firstName = client.getFirstName();
             this.lastName = client.getLastName();
             this.email = client.getEmail();
-            this.password = client.getPassword();
             this.gender = client.getGender();
             this.enabled = client.getEnabled();
             this.avatar = client.getAvatar();
@@ -73,7 +72,6 @@ public class ClientDTO {
 
     public Set<CardDTO> getCard() {return card;}
 
-    public String getPassword() {return password;}
 
     public String getAvatar() { return avatar;}
 

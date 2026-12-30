@@ -19,16 +19,12 @@ public class WebAuthorization extends WebSecurityConfigurerAdapter {
     @Override
     protected void configure(HttpSecurity http) throws Exception {
 
+        // Lo que no esta en esta lista queda solo para el administrador.
         http.authorizeRequests()
-                .antMatchers("/", "/error").permitAll()
-                .antMatchers("/web/style.css","/web/img/**","/web/Index.js","/web/Index.html","/web/registration.js","/web/registration.html","/api/pay" ).permitAll()
-                .antMatchers("/web/**").permitAll()
-                .antMatchers(HttpMethod.POST, "/api/clients").permitAll()
-                .antMatchers("/rest/**","/h2-console/**","/admin/**","/api/clients").hasAuthority("ADMIN")
-                .antMatchers(HttpMethod.POST, "/api/clients/current/accounts","/api/clients/current/account", "/api/clients/current/accounts/delete","/api/clients/current/transaction", "/api/clients/current/cards", "/api/clients/current/cards/delete", "/api/logout").hasAuthority("CLIENT")
-                .antMatchers("/api/clients/current/cards","/api/clients/current", "/api/loans", "/api/clients/current/accounts").hasAuthority("CLIENT")
-                /*.antMatchers("/rest/**").denyAll();*/
-                .antMatchers("/rest/**").permitAll();
+                .antMatchers("/", "/error", "/favicon.ico", "/web/**").permitAll()
+                .antMatchers(HttpMethod.POST, "/api/clients", "/api/login", "/api/pay").permitAll()
+                .antMatchers("/api/clients/current/**", "/api/loans", "/api/pay/loan", "/api/logout").hasAuthority("CLIENT")
+                .anyRequest().hasAuthority("ADMIN");
 
         http.formLogin()
                 .usernameParameter("email")

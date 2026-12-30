@@ -74,10 +74,10 @@ public class CardController {
         Client currentClient = clientService.findByEmail(authentication.getName());
         Card cards = cardService.findById(cardId);
 
-       /* if(!(currentClient.getAccount().stream().filter((account -> (account.getCard().contains(cards)))).collect(Collectors.toSet()).size() >= 1))
+        if (currentClient.getCard().stream().noneMatch(card -> card.getId().equals(cardId)))
                 {
                     return new ResponseEntity<>("This card doesn't belong to this client", HttpStatus.FORBIDDEN);
-                }*/
+                }
 
                 cards.setEnabled(false);
                 cardService.saveCards(cards);

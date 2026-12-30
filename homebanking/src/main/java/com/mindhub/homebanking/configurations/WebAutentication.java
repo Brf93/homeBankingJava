@@ -21,10 +21,10 @@ public class WebAutentication extends GlobalAuthenticationConfigurerAdapter {
     @Override
     public void init(AuthenticationManagerBuilder auth) throws Exception {
         auth.userDetailsService(inputUserName-> {
-            Client client = clientRepository.findByEmail(inputUserName);
+            Client client = clientRepository.findByEmail(inputUserName.trim().toLowerCase());
             if (client != null)
                 {
-                    if (client.getEmail().equalsIgnoreCase("admin@admin.com"))
+                    if (client.getEmail().equals("admin@admin.com"))
                         {
                             return new User(client.getEmail(), client.getPassword(), AuthorityUtils.createAuthorityList("ADMIN","CLIENT"));
                         }

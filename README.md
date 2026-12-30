@@ -293,7 +293,9 @@ La autenticacion se basa en sesiones HTTP gestionadas por Spring Security. No se
 - CSRF deshabilitado (adecuado para API REST consumida desde mismo origen)
 - CORS habilitado globalmente con `applyPermitDefaultValues()`
 - El rol `ADMIN` se asigna exclusivamente al email `admin@admin.com` en `WebAutentication.java`
-- El registro de nuevos clientes y el endpoint `/api/pay` son publicos (sin autenticacion)
+- Sin sesion solo se puede ver la portada, registrarse, iniciar sesion y usar `/api/pay`. Cada cliente accede a sus propios datos, y el resto queda reservado al rol `ADMIN`
+- La contrasena nunca se incluye en las respuestas de la API
+- `PermisosTest` comprueba estas reglas en cada build
 
 ---
 
@@ -310,11 +312,9 @@ La autenticacion se basa en sesiones HTTP gestionadas por Spring Security. No se
 
 | Variable | Descripcion | Valor por defecto |
 |---|---|---|
-| `DB_HOST` | Host del servidor PostgreSQL | `100.98.188.69` |
+| `DB_HOST` | Host del servidor PostgreSQL | `localhost` |
 | `DB_USER` | Usuario de PostgreSQL | (requerido) |
 | `DB_PASSWORD` | Contrasena de PostgreSQL | (requerido) |
-
-> En entornos locales, usar `DB_HOST=localhost`.
 
 ### Ejecucion local
 

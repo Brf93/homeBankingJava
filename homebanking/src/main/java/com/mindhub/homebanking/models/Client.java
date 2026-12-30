@@ -1,4 +1,5 @@
 package com.mindhub.homebanking.models;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 import java.util.HashSet;
@@ -60,6 +61,8 @@ public class Client {
         {
             return email;
         }
+    // La clave se puede recibir, pero nunca sale en una respuesta.
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     public String getPassword() {
         return password;
     }

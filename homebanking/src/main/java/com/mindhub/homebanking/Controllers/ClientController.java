@@ -72,6 +72,8 @@ public class ClientController {
                                                                 {
                                                                         return new ResponseEntity<>("Choose an avatar", HttpStatus.FORBIDDEN);
                                                                 }
+                // Se guarda en minusculas: el mismo correo con otras mayusculas es el mismo cliente.
+                email = email.trim().toLowerCase();
                 if (clientService.findByEmail(email) !=  null)
                         {
                                 return new ResponseEntity<>("Name already in use", HttpStatus.FORBIDDEN);
